@@ -1,12 +1,11 @@
-import initRunner, { run_pulley_demo } from "./pkg/browser_host.js";
-import initCompiler, {
-  precompile_pulley_from_wat,
-} from "./precompile-pkg/precompile_guest.js";
+import initRunner, { compile_and_run_pulley_demo } from "./pkg/browser_host.js";
+import { set_wasmtime_wasm } from "./env.js";
 
 const form = document.querySelector("#runner");
 const wasmSource = document.querySelector("#wasm-source");
 const output = document.querySelector("#output");
 const artifactSize = document.querySelector("#artifact-size");
+let runnerWasm;
 
 const defaultWat = `(module
   (func $fib (param $n i32) (result i32)
@@ -61,10 +60,11 @@ const defaultWat = `(module
     call $mix))`;
 
 async function boot() {
-  output.textContent = "Loading compiler and runner modules...";
+  output.textContent = "Loading Wasmtime module...";
   artifactSize.textContent = "Loading";
   wasmSource.value = defaultWat;
-  await Promise.all([initRunner(), initCompiler()]);
+  runnerWasm = await initRunner();
+  set_wasmtime_wasm(runnerWasm);
   artifactSize.textContent = "Ready";
   output.textContent = "Press Compile and trace.";
 }
@@ -73,9 +73,8 @@ function run() {
   output.textContent = "Compiling inner wasm to Pulley bytecode...";
   artifactSize.textContent = "Compiling";
 
-  const guestArtifact = precompile_pulley_from_wat(wasmSource.value);
-  artifactSize.textContent = `${guestArtifact.byteLength.toLocaleString()} bytes`;
-  output.textContent = run_pulley_demo(guestArtifact);
+  output.textContent = compile_and_run_pulley_demo(wasmSource.value);
+  artifactSize.textContent = "Complete";
 }
 
 form.addEventListener("submit", (event) => {

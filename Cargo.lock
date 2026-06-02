@@ -60,8 +60,10 @@ name = "browser-host"
 version = "0.1.0"
 dependencies = [
  "console_error_panic_hook",
+ "cranelift-codegen",
  "wasm-bindgen",
  "wasmtime",
+ "wat",
 ]
 
 [[package]]
@@ -484,17 +486,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "precompile-guest"
-version = "0.1.0"
-dependencies = [
- "console_error_panic_hook",
- "cranelift-codegen",
- "wasm-bindgen",
- "wasmtime",
- "wat",
-]
-
-[[package]]
 name = "proc-macro2"
 version = "1.0.106"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -577,10 +568,6 @@ name = "rustversion"
 version = "1.0.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b39cdef0fa800fc44525c84ccb54a029961a8215f9619753635a9c0d2538d46d"
-
-[[package]]
-name = "sample-guest"
-version = "0.1.0"
 
 [[package]]
 name = "semver"

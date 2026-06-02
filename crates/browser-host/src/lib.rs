@@ -21,16 +21,18 @@ pub fn start() {
 }
 
 #[wasm_bindgen]
-pub fn run_pulley_demo(precompiled_guest: &[u8]) -> Result<String, JsValue> {
-    run(precompiled_guest).map_err(|err| JsValue::from_str(&err))
+pub fn compile_and_run_pulley_demo(wat_source: &str) -> Result<String, JsValue> {
+    compile_and_run(wat_source).map_err(|err| JsValue::from_str(&err))
 }
 
-fn run(precompiled_guest: &[u8]) -> Result<String, String> {
-    let config = pulley32_config()?;
+fn compile_and_run(wat_source: &str) -> Result<String, String> {
+    install_noop_timing_profiler();
 
+    let guest_wasm = wat::parse_str(wat_source).map_err(|err| err.to_string())?;
+
+    let config = pulley32_config()?;
     let engine = Engine::new(&config).map_err(|err| err.to_string())?;
-    let module = unsafe { Module::deserialize(&engine, precompiled_guest) }
-        .map_err(|err| err.to_string())?;
+    let module = Module::new(&engine, &guest_wasm).map_err(|err| err.to_string())?;
     let mut store = Store::new(&engine, TraceState::new(80));
     store.set_sync_debug_handler(TraceDebugHandler);
 
@@ -154,4 +156,19 @@ fn pulley32_config() -> Result<Config, String> {
     config.guest_debug(true);
 
     Ok(config)
+}
+
+fn install_noop_timing_profiler() {
+    use core::any::Any;
+    use cranelift_codegen::timing::{Pass, Profiler};
+
+    struct NoopProfiler;
+
+    impl Profiler for NoopProfiler {
+        fn start_pass(&self, _pass: Pass) -> Box<dyn Any> {
+            Box::new(())
+        }
+    }
+
+    let _ = cranelift_codegen::timing::set_thread_profiler(Box::new(NoopProfiler));
 }

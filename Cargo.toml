@@ -1,8 +1,6 @@
 [workspace]
 members = [
     "crates/browser-host",
-    "crates/precompile-guest",
-    "crates/sample-guest",
 ]
 resolver = "3"
 

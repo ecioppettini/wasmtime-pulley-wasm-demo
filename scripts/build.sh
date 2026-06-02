@@ -10,20 +10,8 @@ if ! rustup target list --installed | grep -qx "wasm32-unknown-unknown"; then
   exit 1
 fi
 
-cargo build -p sample-guest --release --target wasm32-unknown-unknown
-cp target/wasm32-unknown-unknown/release/sample_guest.wasm web/sample_guest.wasm
-
-cargo run -p precompile-guest --release -- \
-  web/sample_guest.wasm \
-  web/sample_guest.cwasm
-
-wasm-pack build crates/precompile-guest \
-  --target web \
-  --release \
-  --out-dir ../../web/precompile-pkg
-perl -0pi -e 's/from "env"/from "..\/env.js"/g' web/precompile-pkg/precompile_guest.js
-
 wasm-pack build crates/browser-host \
   --target web \
   --release \
   --out-dir ../../web/pkg
+perl -0pi -e 's/from "env"/from "..\/env.js"/g' web/pkg/browser_host.js

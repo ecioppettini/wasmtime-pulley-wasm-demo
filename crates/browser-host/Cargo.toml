@@ -10,10 +10,17 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 console_error_panic_hook = "0.1.7"
 wasm-bindgen = "0.2.100"
+wat = "1.248.0"
+cranelift-codegen = { git = "https://github.com/ecioppettini/wasmtime", branch = "test-sync-host-debugging", default-features = false, features = [
+    "timing"
+] }
 wasmtime = { git = "https://github.com/ecioppettini/wasmtime", branch = "test-sync-host-debugging", default-features = false, features = [
+    "cranelift",
     "pulley",
     "runtime",
-    "debug"
+    "std",
+    "debug",
+    "custom-virtual-memory"
 ] }
 
 [package.metadata.wasm-pack.profile.release]
