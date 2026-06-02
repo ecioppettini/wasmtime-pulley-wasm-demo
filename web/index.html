@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wasmtime Pulley in Browser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="panel">
+        <header>
+          <p class="eyebrow">wasm in wasm</p>
+          <h1>Compile WAT to Pulley and trace it in the browser</h1>
+        </header>
+
+        <form id="runner">
+          <button type="submit">Compile and trace</button>
+          <span id="artifact-size">Ready</span>
+        </form>
+
+        <div class="workspace">
+          <label class="editor">
+            Inner wasm source
+            <textarea id="wasm-source" spellcheck="false"></textarea>
+          </label>
+
+          <section class="trace-panel" aria-label="Trace output">
+            <div class="trace-header">Trace</div>
+            <pre id="output">Loading...</pre>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

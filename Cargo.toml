@@ -1,0 +1,16 @@
+[workspace]
+members = [
+    "crates/browser-host",
+    "crates/precompile-guest",
+    "crates/sample-guest",
+]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+license = "Apache-2.0 WITH LLVM-exception"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
